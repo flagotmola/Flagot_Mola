@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Everything in [square brackets] is yours to fill in. See README.md for the full list. -->
+  <title>[Your Name], data analyst</title>
+  <meta name="description" content="Portfolio of [Your Name], a data analyst. Projects, skills, experience and contact details.">
+
+  <!-- Controls the preview when you share the link on LinkedIn, Slack, etc. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="[Your Name], data analyst">
+  <meta property="og:description" content="Projects, skills, experience and contact details.">
+  <meta property="og:url" content="https://your-github-username.github.io/">
+
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Applies a saved light/dark choice before the page is drawn, so it never flashes -->
+  <script>
+    try {
+      var saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header wrap">
+    <a class="site-name" href="#top">[Your Name]</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <button id="theme-toggle" class="text-button" type="button" hidden>Dark mode</button>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <!-- ============ INTRO ============ -->
+    <section class="intro" id="top">
+      <h1>I’m [Your Name], a data analyst who turns raw tables into clear answers.</h1>
+      <p>I work with SQL and relational databases. Currently [your role, or the kind of role you’re looking for] in [your city].</p>
+      <p class="links">
+        <a class="button" href="https://docs.google.com/document/d/your-resume-doc-id/preview" target="_blank" rel="noopener">View resume</a>
+        <a href="https://www.linkedin.com/in/your-linkedin-handle/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/your-github-username" target="_blank" rel="noopener">GitHub</a>
+      </p>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects">
+      <h2>Projects</h2>
+      <div class="section-body">
+
+        <article class="project">
+          <h3>DVD rental database analysis</h3>
+          <p>A group SQL capstone on a DVD rental store’s PostgreSQL database. We registered a new customer, rental, payment and film, then queried the data for revenue by staff member, the most rented films and the highest-spending customer.</p>
+          <p class="tools">PostgreSQL, SQL, pgAdmin 4</p>
+          <p class="links">
+            <a href="https://github.com/your-github-username/dvd-rental-sql" target="_blank" rel="noopener">View repository<span class="visually-hidden"> for DVD rental database analysis</span></a>
+          </p>
+          <!-- Optional: a short piece of your code. Delete the whole <details> block if you don't want one. -->
+          <details open>
+            <summary>Which films have never been rented?</summary>
+            <pre tabindex="0"><code><b>SELECT</b> f.film_id,
+       f.title <b>AS</b> film_title
+<b>FROM</b> film f
+<b>WHERE NOT EXISTS</b> (
+    <b>SELECT</b> 1
+    <b>FROM</b> inventory i
+    <b>JOIN</b> rental r <b>ON</b> r.inventory_id = i.inventory_id
+    <b>WHERE</b> i.film_id = f.film_id
+)
+<b>ORDER BY</b> film_title;</code></pre>
+            <p>A store can hold several copies of one film. A plain left join would wrongly list a film if just one copy had never gone out, so this checks every copy.</p>
+          </details>
+        </article>
+
+        <!-- PROJECT TEMPLATE: copy one <article> block per project, best work first -->
+        <article class="project">
+          <h3>[Project title]</h3>
+          <p>[The question you set out to answer, the data you used, and what you found. Two or three sentences, with one real number if you have it.]</p>
+          <p class="tools">[Tool, tool, tool]</p>
+          <p class="links">
+            <a href="https://github.com/your-github-username/project-two" target="_blank" rel="noopener">View repository<span class="visually-hidden"> for [Project title]</span></a>
+            <!-- Optional second link, such as a Tableau or Power BI dashboard:
+            <a href="https://example.com" target="_blank" rel="noopener">View dashboard</a> -->
+          </p>
+        </article>
+
+        <article class="project">
+          <h3>[Project title]</h3>
+          <p>[The question you set out to answer, the data you used, and what you found.]</p>
+          <p class="tools">[Tool, tool, tool]</p>
+          <p class="links">
+            <a href="https://github.com/your-github-username/project-three" target="_blank" rel="noopener">View repository<span class="visually-hidden"> for [Project title]</span></a>
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section" id="skills">
+      <h2>Skills</h2>
+      <dl class="section-body skills">
+        <div>
+          <dt>SQL</dt>
+          <dd>Joins, subqueries, aggregation, table creation, inserts</dd>
+        </div>
+        <div>
+          <dt>Databases</dt>
+          <dd>PostgreSQL, pgAdmin 4</dd>
+        </div>
+        <div>
+          <dt>Analysis</dt>
+          <dd>[For example: Python, pandas, Excel]</dd>
+        </div>
+        <div>
+          <dt>Visualization</dt>
+          <dd>[For example: Tableau, Power BI]</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section" id="experience">
+      <h2>Experience</h2>
+      <div class="section-body">
+
+        <!-- Copy one <article> block per job, most recent first -->
+        <article class="entry">
+          <p class="dates">[Start year] to present</p>
+          <div>
+            <h3>[Job title], [Company]</h3>
+            <p>[What you were responsible for and one result you’re proud of.]</p>
+          </div>
+        </article>
+
+        <article class="entry">
+          <p class="dates">[Start year] to [end year]</p>
+          <div>
+            <h3>[Job title], [Company]</h3>
+            <p>[What you were responsible for and one result you’re proud of.]</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section class="section" id="education">
+      <h2>Education</h2>
+      <div class="section-body">
+        <article class="entry">
+          <p class="dates">[Year]</p>
+          <div>
+            <h3>[Degree, course or certificate]</h3>
+            <p>[School or provider]</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <h2>About</h2>
+      <div class="section-body">
+        <p>[Two or three sentences: how you came to data, the kinds of problems you enjoy, and what you’d like to work on next.]</p>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact">
+      <h2>Contact</h2>
+      <div class="section-body">
+        <p>Email is the best way to reach me.</p>
+        <p class="email">
+          <a href="mailto:you@example.com">you@example.com</a>
+          <button id="copy-email" class="text-button" type="button" data-email="you@example.com" hidden>Copy address</button>
+        </p>
+        <p class="links">
+          <a href="https://www.linkedin.com/in/your-linkedin-handle/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/your-github-username" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://docs.google.com/document/d/your-resume-doc-id/export?format=pdf">Download resume (PDF)</a>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>© <span id="year">2026</span> [Your Name]</p>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
